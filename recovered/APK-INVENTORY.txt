@@ -1,0 +1,13 @@
+Original APK entries: 866
+
+META-INF/com/android/build/gradle/app-metadata.properties
+classes.dex
+classes2.dex
+classes3.dex
+classes4.dex
+AndroidManifest.xml
+res/ (Android resources)
+assets/ (APK assets, if present)
+lib/ (native libraries, if present)
+
+The complete entry listing was inspected from the uploaded APK. Original compiled DEX and binary resources are not mirrored here.
