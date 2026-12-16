@@ -1,67 +1,53 @@
-# Sentinel RCI — Reconstructed Android Project
+Sentinel RCI Android Project
 
-This repository contains a reconstructed Android Studio project based on the supplied `app-debug.apk`.
+This repository contains a reconstructed Android Studio project based on the supplied app-debug.apk.
 
-## What was identified
+WHAT WAS IDENTIFIED
 
-- Android package/class identifier: `com.example.sentinelrci.MainActivity`
-- Main activity filename recorded in DEX metadata: `MainActivity.kt`
-- Embedded website: https://sentinel-rci.onrender.com
-- WebView-related identifiers: `WebView`, `WebChromeClient`, and `WebViewClient`
-- Location permissions: coarse and fine location
-- Four DEX files in the APK
+Android package: com.example.sentinelrci
+Main activity: MainActivity.kt
+Website loaded by the app: https://sentinel-rci.onrender.com
+Android components identified: WebView, WebChromeClient, and WebViewClient
+Location permissions: Approximate and precise location
+Number of DEX files found in the APK: 4
 
-## Important recovery limitation
+IMPORTANT NOTE ABOUT THE SOURCE CODE
 
-The original Kotlin source was not directly decompiled. The included `MainActivity.kt` is a clean-room reconstruction based on identifiers and strings found in the APK; it is not claimed to be identical to the original source. The APK's compiled DEX files and binary resources are not included in this GitHub repository. Keep the original APK privately if you are authorized to retain it.
+The original Kotlin source code was not directly recovered from the APK. The included MainActivity.kt was recreated using information identified in the APK. It may not be identical to the original source code.
 
-## Project structure
+The compiled DEX files and original binary resources from the APK are not included in this repository. Keep a copy of the original APK if you are authorized to retain it.
 
-```
-.
-├── app/
-│   ├── build.gradle.kts
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/example/sentinelrci/MainActivity.kt
-│       └── res/
-│           ├── layout/activity_main.xml
-│           └── values/styles.xml
-├── recovered/
-│   └── APK-INVENTORY.txt
-├── build.gradle.kts
-├── gradle.properties
-└── settings.gradle.kts
-```
+PROJECT CONTENTS
 
-## Open in Android Studio
+The app folder contains the Android application files, including the manifest, MainActivity.kt, layout, styles, and app build configuration.
 
-1. Install Android Studio and a compatible JDK (17 recommended).
+The recovered folder contains the APK inventory.
+
+The root folder contains the Gradle project configuration files.
+
+HOW TO OPEN THE PROJECT
+
+1. Install Android Studio and a compatible Java Development Kit. JDK 17 is recommended.
 2. Clone or download this repository.
-3. In Android Studio, choose **Open** and select the project folder.
-4. Allow Gradle sync and install Android SDK Platform 35 if prompted.
-5. Run the `app` configuration on an emulator or Android device.
+3. Open Android Studio.
+4. Select Open and choose the downloaded project folder.
+5. Allow Gradle to sync. Install Android SDK Platform 35 if Android Studio requests it.
+6. Run the app on an emulator or Android device.
 
-The app is a WebView shell that loads the hosted Sentinel website. Internet access is required. Location prompts depend on Android runtime permission.
+ABOUT THE APP
 
-## More faithful APK recovery
+The Android application uses a WebView to load the hosted Sentinel website. An internet connection is required. Location access depends on the permissions granted on the Android device.
 
-For a closer recovery, run JADX against your original APK and inspect the decoded resources:
+OPTIONAL APK INSPECTION
 
-```bash
-jadx -d jadx-output app-debug.apk
-```
+You can use JADX to inspect the original APK and its resources.
 
-JADX: https://github.com/skylot/jadx
+JADX website: https://github.com/skylot/jadx
 
-To decode Android resources and Smali:
+You can also use APKTool to inspect Android resources and Smali files.
 
-```bash
-apktool d app-debug.apk -o apktool-output
-```
+APKTool website: https://github.com/iBotPeaches/Apktool
 
-APKTool: https://github.com/iBotPeaches/Apktool
+FINAL NOTE
 
-## Build note
-
-This repository is a reconstructed starting point, not a verified byte-for-byte restoration of the original Android project. Build and test it in Android Studio before relying on it for distribution.
+This repository is a reconstructed starting point. It is not a complete or verified restoration of the original Android project. Build and test the project in Android Studio before distributing it.
